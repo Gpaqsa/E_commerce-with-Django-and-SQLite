@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - ჩემი მაღაზია{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 30px; align-items: start;">
+    <div style="flex: 1;">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        {% else %}
+            <img src="https://via.placeholder.com/400" alt="no image">
+        {% endif %}
+    </div>
+
+    <div style="flex: 1;">
+        <h1>{{ product.name }}</h1>
+        <p style="color: #666; font-size: 1.1rem;">
+            კატეგორია: <a href="#">{{ product.category.name }}</a>
+        </p>
+        <hr>
+        <h2 style="color: #28a745;">{{ product.price }} ლარი</h2>
+        <p>{{ product.description|linebreaks }}</p>
+
+        <div style="margin-top: 20px;">
+            <a href="{% url 'products:cart_add' product.id %}" 
+               style="background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
+                კალათაში დამატება
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

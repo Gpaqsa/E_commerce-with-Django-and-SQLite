@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}პროდუქტების სია - {{ block.super }}{% endblock %}
+
+{% block content %}
+    <h1>ჩვენი პროდუქცია</h1>
+    
+    <div class="product-list">
+        {% for product in products %}
+            <div class="product-item">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/150" alt="no image">
+                {% endif %}
+                <h3>{{ product.name }}</h3>
+                <p>ფასი: <strong>{{ product.price }} ლარი</strong></p>
+                <a href="{% url 'products:product_detail' product.slug %}" style="background: #28a745; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">ნახვა</a>
+            </div>
+        {% empty %}
+            <p>ამჟამად პროდუქტები არ გვაქვს.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
