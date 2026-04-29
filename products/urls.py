@@ -5,6 +5,7 @@ app_name = 'products'
 
 urlpatterns = [
     path('', views.product_list, name='product_list'),
+    path('category/<slug:category_slug>/', views.product_list, name='product_list_by_category'),
     
 
     path('cart/', views.cart_detail, name='cart_detail'),
@@ -12,5 +13,6 @@ urlpatterns = [
     path('cart/remove/<int:product_id>/', views.cart_remove, name='cart_remove'),
     path('cart/change/<int:product_id>/', views.change_quantity, name='change_quantity'),
     # დეტალური გვერდის მისამართი: მაგ. /iphone-15/
+    
     path('<slug:slug>/', views.product_detail, name='product_detail'),
 ]

@@ -1,24 +1,74 @@
 {% extends "base.html" %}
 
-{% block title %}პროდუქტების სია - {{ block.super }}{% endblock %}
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}პროდუქცია{% endif %}
+{% endblock %}
 
 {% block content %}
-    <h1>ჩვენი პროდუქცია</h1>
+<div style="display: flex; gap: 30px; padding: 20px;">
     
-    <div class="product-list">
-        {% for product in products %}
-            <div class="product-item">
-                {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    <div style="width: 200px; flex-shrink: 0;">
+        <h3>კატეგორიები</h3>
+        <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 10px;">
+                {% if not category %}
+                    <a href="{% url 'products:product_list' %}"
+                       style="text-decoration: none; color: #007bff; font-weight: bold;">
+                        ყველა პროდუქტი
+                    </a>
                 {% else %}
-                    <img src="https://via.placeholder.com/150" alt="no image">
+                    <a href="{% url 'products:product_list' %}"
+                       style="text-decoration: none; color: #333; font-weight: normal;">
+                        ყველა პროდუქტი
+                    </a>
                 {% endif %}
-                <h3>{{ product.name }}</h3>
-                <p>ფასი: <strong>{{ product.price }} ლარი</strong></p>
-                <a href="{% url 'products:product_detail' product.slug %}" style="background: #28a745; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px;">ნახვა</a>
-            </div>
-        {% empty %}
-            <p>ამჟამად პროდუქტები არ გვაქვს.</p>
-        {% endfor %}
+            </li>
+            {% for c in categories %}
+                <li style="margin-bottom: 10px;">
+                   {# დარწმუნდი, რომ URL-ის სახელი სწორია შენს urls.py-ში #}
+                   {% if category and category.slug == c.slug %}
+                       <a href="{% url 'products:product_list_by_category' c.slug %}"
+                          style="text-decoration: none; color: #007bff; font-weight: bold;">
+                           {{ c.name }}
+                       </a>
+                   {% else %}
+                       <a href="{% url 'products:product_list_by_category' c.slug %}"
+                          style="text-decoration: none; color: #333; font-weight: normal;">
+                           {{ c.name }}
+                       </a>
+                   {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
     </div>
+
+    <div style="flex-grow: 1;">
+        <h1>{% if category %}{{ category.name }}{% else %}ყველა პროდუქტი{% endif %}</h1>
+        
+        <div class="product-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+            {% for product in products %}
+                <div class="product-item" style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center; background: white; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; height: 150px; object-fit: contain; border-radius: 5px; background: #f9f9f9;">
+                    {% else %}
+                        <div style="width: 100%; height: 150px; background: #eee; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: #999;">
+                            სურათი არ არის
+                        </div>
+                    {% endif %}
+
+                    <h3 style="font-size: 1.1rem; margin: 10px 0; min-height: 2.2em;">{{ product.name }}</h3>
+                    <p style="font-weight: bold; color: #28a745; font-size: 1.2rem;">{{ product.price }} ლარი</p>
+                    
+                    {# get_absolute_url უნდა გქონდეს განსაზღვრული Product მოდელში #}
+                    <a href="{{ product.get_absolute_url }}" style="display: block; background: #007bff; color: white; padding: 10px; text-decoration: none; border-radius: 5px; font-size: 0.9rem; margin-top: 10px;">ნახვა</a>
+                </div>
+            {% empty %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 50px; color: #666;">
+                    <p>ამ კატეგორიაში პროდუქტები არ მოიძებნა.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
 {% endblock %}
